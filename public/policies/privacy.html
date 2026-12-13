@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261214a">
-<script src="../assets/js/config.js?v=20261214a"></script>
-<script src="../assets/js/app.js?v=20261214a"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261214b">
+<script src="../assets/js/config.js?v=20261214b"></script>
+<script src="../assets/js/app.js?v=20261214b"></script>
 </head>
 <body>
 <div id="ff-header"></div>
@@ -22,12 +22,13 @@
 <h2>Why we use it</h2><p>Only to deliver your order, contact you about it, and handle returns. We do not sell your data.</p>
 <h2>Who we share it with</h2><p>Our courier partner (to deliver), our payment gateway (to take payment) and WhatsApp (to message you about your order).</p>
 <h2>Payments</h2><p>Card and UPI details are handled by the bank's payment gateway. We never see or store them.</p>
-<h2>Your choices</h2><p>To see, correct or delete your details, email <span data-cfg="email"></span> or message us on <a data-wa href="#">WhatsApp</a>.</p>
+<h2>Your choices</h2><p>To see, correct or delete your details, email <a data-mail="email" href="#"></a> or message us on <a data-wa href="#">WhatsApp</a>.</p>
 </main>
 <div id="ff-footer"></div>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-cfg]").forEach(function (el) { el.textContent = FF_CONFIG[el.getAttribute("data-cfg")] || ""; });
+  document.querySelectorAll("[data-mail]").forEach(function (el) { var m = FF_CONFIG[el.getAttribute("data-mail")] || ""; el.textContent = m; el.href = "mailto:" + m; });
   document.querySelectorAll("[data-wa]").forEach(function (el) { el.href = FF.waLink("Hi FarmFLAX, I need help."); });
 });
 </script>

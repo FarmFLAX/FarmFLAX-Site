@@ -113,7 +113,7 @@
       '<div><img class="foot-logo" src="' + r + 'assets/img/logo.png" alt="' + esc(C.brand) + '" width="150" height="104"></div>' +
       '<div><h3>Help</h3><a href="' + r + 'policies/shipping.html">Shipping</a><a href="' + r + 'policies/refund.html">Returns and refunds</a><a href="' + r + 'policies/contact.html">Contact us</a></div>' +
       '<div><h3>Legal</h3><a href="' + r + 'policies/terms.html">Terms</a><a href="' + r + 'policies/privacy.html">Privacy</a></div>' +
-      '<div><h3>Talk to us</h3><a href="' + waLink("Hi FarmFLAX, I have a question.") + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.phoneDisplay) + '</a><span class="muted">' + esc(C.email) + "</span></div>" +
+      '<div><h3>Talk to us</h3><a href="' + waLink("Hi FarmFLAX, I have a question.") + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.phoneDisplay) + '</a><a href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a><a href="mailto:' + esc(C.infoEmail) + '">' + esc(C.infoEmail) + "</a></div>" +
       '</div><div class="wrap fine">© ' + new Date().getFullYear() + " " + esc(C.legalName) + " · GSTIN " + esc(C.gstin) + " · FSSAI " + esc(C.fssai) + "</div></footer>";
   }
 

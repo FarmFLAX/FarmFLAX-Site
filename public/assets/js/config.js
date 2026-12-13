@@ -7,7 +7,8 @@ window.FF_CONFIG = {
   whatsapp: "918826598018",
 
   // Shown in the footer and on policy pages. Replace the [ ] placeholders.
-  email: "[SUPPORT EMAIL]",
+  email: "support@farmflax.com",      // orders, returns, help
+  infoEmail: "info@farmflax.com",     // general, bulk and business enquiries
   phoneDisplay: "+91 88265 98018",
   address: "[REGISTERED ADDRESS]",
   legalName: "[COMPANY LEGAL NAME]",

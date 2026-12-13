@@ -54,7 +54,7 @@ Cloudflare publishes the change automatically.
 
 ## Order alerts by email (free)
 
-Every order is emailed to the team (default support@farmflax.com), and the customer gets a confirmation
+Every order is emailed to the team (default info@farmflax.com, which customers never see), and the customer gets a confirmation
 email if they entered their email address. Uses Resend's free plan: 3,000 emails a month, 100 a day.
 
 1. Sign up at resend.com (free) and add the domain **farmflax.com** under **Domains**.
@@ -62,7 +62,7 @@ email if they entered their email address. Uses Resend's free plan: 3,000 emails
    managed (Cloudflare once the nameservers are moved, otherwise GoDaddy). They do not affect your info@/support@ inboxes.
 3. When the domain shows **Verified**, create an **API key** (Sending access).
 4. In Cloudflare: Pages project → **Settings → Variables and Secrets**, add `RESEND_API_KEY` as a **secret**.
-   Optional: `ORDER_EMAIL_TO` (e.g. `support@farmflax.com,info@farmflax.com`), `CUSTOMER_EMAILS` = `false`.
+   Optional: `ORDER_EMAIL_TO` to change where order emails go (default `info@farmflax.com`), `CUSTOMER_EMAILS` = `false`.
 5. Redeploy (Deployments → … → Retry deployment) so the new setting is used.
 
 The customer can always also tap **Send order on WhatsApp** after checkout, which needs no setup.

@@ -7,8 +7,7 @@ window.FF_CONFIG = {
   whatsapp: "918826598018",
 
   // Shown in the footer and on policy pages. Replace the [ ] placeholders.
-  email: "support@farmflax.com",      // orders, returns, help
-  infoEmail: "info@farmflax.com",     // general, bulk and business enquiries
+  email: "support@farmflax.com",      // the only email shown to customers
   phoneDisplay: "+91 88265 98018",
   address: "H No 29, Allipur, Mandola, Tronica City, Ghaziabad, Uttar Pradesh 201102",
   legalName: "FARMFLAX PRIVATE LIMITED",

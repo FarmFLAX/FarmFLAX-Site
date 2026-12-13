@@ -81,8 +81,9 @@ export async function alertOwners(env, order) {
 
 // ---------- Email alerts (free with Resend: 3,000 emails/month, 100/day) ----------
 // Cloudflare settings: RESEND_API_KEY (secret). Optional: ORDER_EMAIL_TO (comma separated,
-// default support@farmflax.com), ORDER_EMAIL_FROM (default "FarmFLAX Orders <orders@farmflax.com>"),
+// default info@farmflax.com), ORDER_EMAIL_FROM (default "FarmFLAX Orders <orders@farmflax.com>"),
 // CUSTOMER_EMAILS = "false" to stop sending the customer a confirmation.
+const SUPPORT = "support@farmflax.com"; // the only address customers see
 function h(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
 const PAY = { online: "Paid online", cod: "Cash on delivery", whatsapp: "Not paid yet: send payment details on WhatsApp" };
 
@@ -106,7 +107,7 @@ export async function emailOrder(env, order) {
   if (!env.RESEND_API_KEY) return false;
   const c = order.customer;
   const addr = [c.line1, c.line2, c.city, c.state, c.pincode].filter(Boolean).map(h).join(", ");
-  const team = (env.ORDER_EMAIL_TO || "support@farmflax.com").split(",").map((s) => s.trim()).filter(Boolean);
+  const team = (env.ORDER_EMAIL_TO || "info@farmflax.com").split(",").map((s) => s.trim()).filter(Boolean);
   const teamHtml = `<div style="font:15px Arial,sans-serif;color:#222">
 <h2 style="color:#1D5A1E;margin:0 0 8px">New order ${h(order.orderId)}</h2>
 <p style="margin:0 0 12px"><b>Payment:</b> ${h(PAY[order.method] || order.method)}</p>
@@ -125,7 +126,7 @@ ${orderTable(order)}
 <p><b>Delivering to:</b><br>${h(c.name)}<br>${addr}</p>
 <p>We will send you the tracking link once your order ships. Questions? Reply to this email or WhatsApp us on +91 88265 98018.</p>
 <p style="color:#1D5A1E"><b>FarmFLAX</b> · Feel Life At eXcellence</p></div>`;
-    sends.push(sendEmail(env, [c.email], `Your FarmFLAX order ${order.orderId}`, custHtml, team[0]));
+    sends.push(sendEmail(env, [c.email], `Your FarmFLAX order ${order.orderId}`, custHtml, SUPPORT));
   }
   const r = await Promise.allSettled(sends);
   return r[0].status === "fulfilled" && r[0].value;
@@ -141,13 +142,13 @@ export async function emailInvoice(env, order, origin) {
   const body = (intro) => `<div style="font:15px Arial,sans-serif;color:#222"><p>${intro}</p>
 <p><a href="${link}" style="display:inline-block;background:#1D5A1E;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">View invoice online</a></p><p style="color:#5E5B52;font-size:13px">The invoice PDF is attached to this email.</p>
 ${invoiceHtml(inv)}</div>`;
-  const team = (env.ORDER_EMAIL_TO || "support@farmflax.com").split(",").map((s) => s.trim()).filter(Boolean);
+  const team = (env.ORDER_EMAIL_TO || "info@farmflax.com").split(",").map((s) => s.trim()).filter(Boolean);
   const c = order.customer;
   const sends = [sendEmail(env, team, `Invoice ${inv.no} · order ${order.orderId} · ₹${order.total}`,
     body(`Invoice issued for order <b>${h(order.orderId)}</b> (${h(c.name)}, +91 ${h(c.phone)}).`), c.email || undefined, files)];
   if (c.email && env.CUSTOMER_EMAILS !== "false") {
     sends.push(sendEmail(env, [c.email], `Your FarmFLAX invoice ${inv.no}`,
-      body(`Hi ${h(c.name.split(" ")[0])}, thank you for shopping with FarmFLAX. Your invoice for order <b>${h(order.orderId)}</b> is below.`), team[0], files));
+      body(`Hi ${h(c.name.split(" ")[0])}, thank you for shopping with FarmFLAX. Your invoice for order <b>${h(order.orderId)}</b> is below.`), SUPPORT, files));
   }
   const r = await Promise.allSettled(sends);
   return r[0].status === "fulfilled" && r[0].value;

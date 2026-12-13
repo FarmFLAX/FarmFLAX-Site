@@ -1,5 +1,5 @@
 // POST /api/order : checks the cart against products.csv, creates an order and alerts the owners.
-import { loadCatalog, newOrderId, clean, json, alertOwners, FREE_SHIPPING_ABOVE, SHIPPING_FEE } from "../_lib/orders.js";
+import { loadCatalog, newOrderId, clean, json, notifyTeam, FREE_SHIPPING_ABOVE, SHIPPING_FEE } from "../_lib/orders.js";
 import { paymentConfigured, createPaymentSession } from "../_lib/payment.js";
 
 export async function onRequestPost({ request, env }) {
@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
     } catch { return json({ error: "Online payment failed to start. Please choose WhatsApp." }, 502); }
   }
 
-  const alerted = await alertOwners(env, order).catch(() => false);
+  const alerted = await notifyTeam(env, order).catch(() => false);
   return json({ orderId: order.orderId, lines: order.lines, subtotal, shipping, total: order.total, alerted });
 }
 

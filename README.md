@@ -52,12 +52,24 @@ Cloudflare publishes the change automatically.
 4. Optional but recommended: **Storage → KV → Create namespace** `farmflax-orders`, then in the Pages project
    **Settings → Bindings → KV namespace**, variable name **`ORDERS`**. Every order is then saved.
 
-## WhatsApp order alerts
+## Order alerts by email (free)
 
-How it works today, with no setup: after checkout the customer taps **Send order on WhatsApp** and the full
-order arrives on the company number as a ready-made message.
+Every order is emailed to the team (default support@farmflax.com), and the customer gets a confirmation
+email if they entered their email address. Uses Resend's free plan: 3,000 emails a month, 100 a day.
 
-Automatic alerts to the team (sent by the server the moment an order is placed) need the WhatsApp Cloud API:
+1. Sign up at resend.com (free) and add the domain **farmflax.com** under **Domains**.
+2. Resend shows a few DNS records (TXT and MX for a `send` subdomain). Add them where farmflax.com's DNS is
+   managed (Cloudflare once the nameservers are moved, otherwise GoDaddy). They do not affect your info@/support@ inboxes.
+3. When the domain shows **Verified**, create an **API key** (Sending access).
+4. In Cloudflare: Pages project → **Settings → Variables and Secrets**, add `RESEND_API_KEY` as a **secret**.
+   Optional: `ORDER_EMAIL_TO` (e.g. `support@farmflax.com,info@farmflax.com`), `CUSTOMER_EMAILS` = `false`.
+5. Redeploy (Deployments → … → Retry deployment) so the new setting is used.
+
+The customer can always also tap **Send order on WhatsApp** after checkout, which needs no setup.
+
+## WhatsApp order alerts (optional, paid by Meta per message)
+
+Automatic WhatsApp alerts from the server need the WhatsApp Cloud API:
 
 1. Create a Meta Business account and a WhatsApp Business app at developers.facebook.com.
 2. Add the company number. Check Meta's current rules for using the same number in the WhatsApp Business app and the API.

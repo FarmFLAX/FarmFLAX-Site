@@ -1,6 +1,6 @@
 // The bank sends the customer back here after payment.
 import { verifyPayment } from "../_lib/payment.js";
-import { alertOwners } from "../_lib/orders.js";
+import { notifyTeam } from "../_lib/orders.js";
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
@@ -17,7 +17,7 @@ export async function onRequest({ request, env }) {
       if (order.status !== "paid") {
         order.status = "paid"; order.paidAt = new Date().toISOString();
         await env.ORDERS.put(orderId, JSON.stringify(order));
-        await alertOwners(env, order).catch(() => false);
+        await notifyTeam(env, order).catch(() => false);
       }
     }
   }

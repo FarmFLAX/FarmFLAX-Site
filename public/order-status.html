@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261214c">
-<script src="assets/js/config.js?v=20261214c"></script>
-<script src="assets/js/app.js?v=20261214c"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261214d">
+<script src="assets/js/config.js?v=20261214d"></script>
+<script src="assets/js/app.js?v=20261214d"></script>
 </head>
 <body>
 <div id="ff-header"></div>
@@ -20,9 +20,12 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var q = new URLSearchParams(location.search), id = q.get("order") || "", paid = q.get("paid") === "1";
+  var inv = q.get("n") && q.get("t") ? "/api/invoice?n=" + encodeURIComponent(q.get("n")) + "&t=" + encodeURIComponent(q.get("t")) : "";
   var help = FF.waLink("Hi FarmFLAX, I need help with order " + id + ".");
   document.getElementById("main").innerHTML = paid
-    ? '<h1>Payment received</h1><div class="done-box"><p>Thank you! Order <span class="oid">' + FF.esc(id) + '</span> is confirmed. We will send you the tracking link on WhatsApp once it ships.</p><a class="btn btn-primary" href="index.html">Back to shop</a></div>'
+    ? '<h1>Payment received</h1><div class="done-box"><p>Thank you! Order <span class="oid">' + FF.esc(id) + '</span> is confirmed. We will send you the tracking link on WhatsApp once it ships.</p>' +
+      (inv ? '<p><a class="btn btn-primary" href="' + inv + '&format=pdf">Download invoice (PDF)</a> <a class="btn btn-ghost" href="' + inv + '" target="_blank" rel="noopener">View invoice</a></p>' : '') +
+      '<a class="btn btn-ghost" href="index.html">Back to shop</a></div>'
     : '<h1>Payment not completed</h1><div class="done-box"><p>We could not confirm the payment for order <span class="oid">' + FF.esc(id || "unknown") + '</span>. If money was taken from your account, message us and we will sort it out.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + help + '">Message us on WhatsApp</a> <a class="btn btn-ghost" href="cart.html">Back to cart</a></div>';
 });
 </script>

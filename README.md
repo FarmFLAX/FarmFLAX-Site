@@ -67,6 +67,25 @@ email if they entered their email address. Uses Resend's free plan: 3,000 emails
 
 The customer can always also tap **Send order on WhatsApp** after checkout, which needs no setup.
 
+## GST invoices
+
+When an order is paid, the site gives it the next invoice number (FF/26-27/00001, FF/26-27/00002, ... consecutive
+per financial year), works out CGST + SGST (Uttar Pradesh customers) or IGST (other states) from the GST-inclusive
+prices, and emails the invoice PDF to the customer (if they gave an email) and to the team.
+
+- **Online payment:** invoice is created automatically, and the customer gets a **Download invoice (PDF)** button
+  on the payment success page.
+- **WhatsApp orders:** open **yoursite/admin.html**, enter the team key, and press **Paid · send invoice** once the money
+  is in the bank. Then **Send on WhatsApp** sends the customer a link to download their PDF (useful when they gave no email).
+- HSN code and GST rate for each product are the `hsn` and `gst` columns in `products.csv`. Have your CA confirm them.
+  Seller name, address and GSTIN are in `functions/_lib/invoice.js`.
+
+One-time setup in Cloudflare (all free):
+1. **Storage & Databases → D1 → Create database**, name it `farmflax`.
+2. Pages project → **Settings → Bindings → Add → D1 database**: variable name **`DB`**, database `farmflax`.
+3. **Settings → Variables and Secrets**: add **`ADMIN_KEY`** as a secret: a long password (at least 12 characters) the team uses on admin.html.
+4. Redeploy. The tables are created automatically on the first order.
+
 ## WhatsApp order alerts (optional, paid by Meta per message)
 
 Automatic WhatsApp alerts from the server need the WhatsApp Cloud API:

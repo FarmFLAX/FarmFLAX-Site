@@ -1,3 +1,5 @@
+import { buildInvoice, invoiceHtml } from "./invoice.js";
+import { invoicePdf, invoiceFileName } from "./pdf.js";
 // Shared order helpers for the Cloudflare Pages Functions.
 
 export const FREE_SHIPPING_ABOVE = 499; // keep in sync with public/assets/js/config.js
@@ -33,7 +35,8 @@ export function parseCSV(text) {
   const byId = {};
   for (const r of rows) {
     const o = {}; head.forEach((h, j) => { o[h] = (r[j] || "").trim(); });
-    byId[o.id] = { id: o.id, name: o.name, price: Number(o.price) || 0, weight: Number(o.weight_g) || 0, inStock: /^(yes|y|true|1)$/i.test(o.in_stock) };
+    byId[o.id] = { id: o.id, name: o.name, price: Number(o.price) || 0, weight: Number(o.weight_g) || 0, inStock: /^(yes|y|true|1)$/i.test(o.in_stock),
+      hsn: o.hsn || "", gst: o.gst === "" || o.gst == null ? 5 : Number(o.gst) };
   }
   return byId;
 }
@@ -90,11 +93,11 @@ function orderTable(order) {
 <tr><td style="padding:6px 0"><b>Total</b></td><td style="padding:6px 0;text-align:right"><b>₹${order.total}</b></td></tr></table>`;
 }
 
-async function sendEmail(env, to, subject, html, replyTo) {
+async function sendEmail(env, to, subject, html, replyTo, attachments) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ORDER_EMAIL_FROM || "FarmFLAX Orders <orders@farmflax.com>", to, subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({ from: env.ORDER_EMAIL_FROM || "FarmFLAX Orders <orders@farmflax.com>", to, subject, html, ...(replyTo ? { reply_to: replyTo } : {}), ...(attachments ? { attachments } : {}) }),
   });
   return res.ok;
 }
@@ -123,6 +126,28 @@ ${orderTable(order)}
 <p>We will send you the tracking link once your order ships. Questions? Reply to this email or WhatsApp us on +91 88265 98018.</p>
 <p style="color:#1D5A1E"><b>FarmFLAX</b> · Feel Life At eXcellence</p></div>`;
     sends.push(sendEmail(env, [c.email], `Your FarmFLAX order ${order.orderId}`, custHtml, team[0]));
+  }
+  const r = await Promise.allSettled(sends);
+  return r[0].status === "fulfilled" && r[0].value;
+}
+
+// Email the GST invoice to the customer (if they gave an email) and to the team.
+export async function emailInvoice(env, order, origin) {
+  if (!env.RESEND_API_KEY || !order.invoice) return false;
+  const inv = buildInvoice(order);
+  const link = `${env.SITE_URL || origin}/api/invoice?n=${encodeURIComponent(inv.no)}&t=${order.invoice.token}`;
+  const bytes = invoicePdf(inv); let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const files = [{ filename: invoiceFileName(inv.no), content: btoa(bin) }];
+  const body = (intro) => `<div style="font:15px Arial,sans-serif;color:#222"><p>${intro}</p>
+<p><a href="${link}" style="display:inline-block;background:#1D5A1E;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">View invoice online</a></p><p style="color:#5E5B52;font-size:13px">The invoice PDF is attached to this email.</p>
+${invoiceHtml(inv)}</div>`;
+  const team = (env.ORDER_EMAIL_TO || "support@farmflax.com").split(",").map((s) => s.trim()).filter(Boolean);
+  const c = order.customer;
+  const sends = [sendEmail(env, team, `Invoice ${inv.no} · order ${order.orderId} · ₹${order.total}`,
+    body(`Invoice issued for order <b>${h(order.orderId)}</b> (${h(c.name)}, +91 ${h(c.phone)}).`), c.email || undefined, files)];
+  if (c.email && env.CUSTOMER_EMAILS !== "false") {
+    sends.push(sendEmail(env, [c.email], `Your FarmFLAX invoice ${inv.no}`,
+      body(`Hi ${h(c.name.split(" ")[0])}, thank you for shopping with FarmFLAX. Your invoice for order <b>${h(order.orderId)}</b> is below.`), team[0], files));
   }
   const r = await Promise.allSettled(sends);
   return r[0].status === "fulfilled" && r[0].value;

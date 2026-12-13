@@ -1,6 +1,7 @@
 // POST /api/order : checks the cart against products.csv, creates an order and alerts the owners.
 import { loadCatalog, newOrderId, clean, json, notifyTeam, FREE_SHIPPING_ABOVE, SHIPPING_FEE } from "../_lib/orders.js";
 import { paymentConfigured, createPaymentSession } from "../_lib/payment.js";
+import { saveOrder } from "../_lib/db.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -33,14 +34,15 @@ export async function onRequestPost({ request, env }) {
     const qty = Math.floor(Number(it.qty));
     if (!p || !p.inStock) return json({ error: "An item in your cart is no longer available. Please review your cart." }, 409);
     if (!(qty >= 1 && qty <= 20)) return json({ error: "Please check the quantities in your cart." }, 400);
-    lines.push({ id: p.id, name: `${p.name} ${p.weight} g`, qty, price: p.price, total: p.price * qty });
+    lines.push({ id: p.id, name: `${p.name} ${p.weight} g`, qty, price: p.price, total: p.price * qty, hsn: p.hsn, gst: p.gst });
   }
   const subtotal = lines.reduce((s, l) => s + l.total, 0);
   const shipping = subtotal >= FREE_SHIPPING_ABOVE ? 0 : SHIPPING_FEE;
   const order = { orderId: newOrderId(), createdAt: new Date().toISOString(), status: method === "online" ? "awaiting_payment" : "new",
     method, customer, lines, subtotal, shipping, total: subtotal + shipping };
 
-  if (env.ORDERS) await env.ORDERS.put(order.orderId, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 365 });
+  if (env.DB) await saveOrder(env.DB, order);
+  else if (env.ORDERS) await env.ORDERS.put(order.orderId, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 365 });
 
   if (method === "online") {
     try {

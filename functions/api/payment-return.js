@@ -1,29 +1,28 @@
-// GET or POST /api/payment-return — where the payment gateway sends the customer back after paying.
+// The bank sends the customer back here after payment.
 import { verifyPayment } from "../_lib/payment.js";
-import { sendWhatsAppAlerts } from "../_lib/orders.js";
+import { alertOwners } from "../_lib/orders.js";
 
-async function handle(context) {
-  const { request, env } = context;
-  const params = request.method === "POST" ? new URLSearchParams(await request.text()) : new URL(request.url).searchParams;
-  const result = await verifyPayment(env, params);
-  const back = new URL("/order-status.html", request.url);
-  back.searchParams.set("order", result.orderId || "");
-
-  if (result.paid && env.ORDERS) {
-    const raw = await env.ORDERS.get(`order:${result.orderId}`);
+export async function onRequest({ request, env }) {
+  const url = new URL(request.url);
+  let params = url.searchParams;
+  if (request.method === "POST") {
+    const form = await request.formData().catch(() => null);
+    if (form) params = new URLSearchParams([...form.entries()].map(([k, v]) => [k, String(v)]));
+  }
+  const { ok, orderId } = await verifyPayment(env, params);
+  if (ok && env.ORDERS && orderId) {
+    const raw = await env.ORDERS.get(orderId);
     if (raw) {
       const order = JSON.parse(raw);
       if (order.status !== "paid") {
-        order.status = "paid";
-        order.method = "online";
-        await env.ORDERS.put(`order:${order.orderId}`, JSON.stringify(order));
-        context.waitUntil(sendWhatsAppAlerts(env, order));
+        order.status = "paid"; order.paidAt = new Date().toISOString();
+        await env.ORDERS.put(orderId, JSON.stringify(order));
+        await alertOwners(env, order).catch(() => false);
       }
     }
   }
-  back.searchParams.set("paid", result.paid ? "1" : "0");
-  return Response.redirect(back.toString(), 303);
+  const to = new URL("/order-status.html", url);
+  to.searchParams.set("order", orderId || "");
+  to.searchParams.set("paid", ok ? "1" : "0");
+  return Response.redirect(to.toString(), 303);
 }
-
-export const onRequestGet = handle;
-export const onRequestPost = handle;

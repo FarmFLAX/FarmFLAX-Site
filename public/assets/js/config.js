@@ -14,7 +14,7 @@ window.FF_CONFIG = {
   gstin: "[GSTIN]",
   fssai: "[FSSAI NUMBER]",
 
-  // Shipping rules (in rupees).
+  // Shipping rules (in rupees). Keep in sync with functions/api/order.js.
   freeShippingAbove: 499,
   shippingFee: 49,
 
@@ -23,6 +23,6 @@ window.FF_CONFIG = {
   // Cash on delivery.
   cod: false,
 
-  // While true, a banner tells visitors that prices and photos are samples.
+  // While true, a banner tells visitors that prices are samples.
   preview: true
 };

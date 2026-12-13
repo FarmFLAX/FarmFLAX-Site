@@ -1,25 +1,19 @@
-// Online payment adapter.
-//
-// HDFC Bank is setting up the payment gateway as part of the account opening. When their team shares
-// the integration kit (API keys, test credentials and documentation), fill in createPaymentSession()
-// below using HDFC's own documentation. Until then, online payment stays switched off
-// (onlinePayment: false in assets/js/config.js) and customers confirm orders on WhatsApp.
-//
-// Keep every key in Cloudflare environment variables (Settings > Variables and Secrets), never in this file.
+// HDFC payment gateway adapter. Fill in once HDFC shares the integration kit.
+// Keep merchant ID / keys only in Cloudflare secrets (HDFC_MERCHANT_ID, HDFC_KEY, ...), never in code.
 
 export function paymentConfigured(env) {
-  return Boolean(env.PAYMENT_PROVIDER && env.PAYMENT_API_KEY);
+  return Boolean(env.HDFC_MERCHANT_ID && env.HDFC_KEY);
 }
 
-// Must return { payUrl } — the gateway page the customer is sent to.
-export async function createPaymentSession(env, order, siteOrigin) {
-  // TODO(HDFC): create a payment session for `order.total` rupees with `order.orderId` as the reference,
-  // and the return URL `${siteOrigin}/api/payment-return`. Follow HDFC's integration document exactly.
-  throw new Error("Online payment is not set up yet");
+// Returns { payUrl } to send the customer to the bank's payment page.
+export async function createPaymentSession(env, order, request) {
+  // TODO: call HDFC's create-order / session API with order.orderId and order.total,
+  // with return URL new URL("/api/payment-return", request.url).
+  throw new Error("HDFC payment gateway not set up yet");
 }
 
-// Must confirm with the gateway (server to server) that the order was really paid.
+// Verify the bank's response on return. Returns { ok, orderId }.
 export async function verifyPayment(env, params) {
-  // TODO(HDFC): check payment status with the gateway using the order reference in `params`.
-  return { paid: false, orderId: params.get("order_id") || "" };
+  // TODO: verify the signature/checksum with HDFC's kit before trusting the result.
+  return { ok: false, orderId: params.get("order") || "" };
 }

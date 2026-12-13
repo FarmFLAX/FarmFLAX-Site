@@ -11,7 +11,7 @@ farmflax-site/
 │   ├── cart.html, checkout.html, order-status.html
 │   ├── policies/               shipping, refunds, privacy, terms, contact
 │   ├── assets/js/config.js     ← WhatsApp number, shipping rules, on/off switches
-│   ├── assets/img/logo.svg     ← replace with the final logo (same file name)
+│   ├── assets/img/logo.png     ← logo in the header and footer (icon.png = browser tab icon)
 │   └── products/
 │       ├── products.csv        ← names, prices, stock, descriptions
 │       └── images/<product-id>/1.jpg, 2.jpg …
@@ -22,12 +22,14 @@ farmflax-site/
 
 **Change a product photo:** put the new photo in `public/products/images/<product-id>/` with the same
 file name (for example `1.jpg`) and upload it. The site shows it within about 5 minutes.
-Use square photos, about 1200 × 1200 px, under 300 KB.
+Use upright photos in 4:5 shape (for example 900 × 1125 px), under 300 KB. `1.jpg` is the pouch, `2.jpg` the close-up.
 
 **Add a photo:** add `3.jpg` to the folder and add it to the `images` column in `products.csv`: `1.jpg|2.jpg|3.jpg`.
 
 **Change a price, name or stock:** edit `public/products/products.csv` (it opens in Excel; save as CSV).
 Set `in_stock` to `no` to show "Out of stock".
+Other columns: `hindi` (name in Hindi), `color` (the pouch colour, used for the Add button and badges, e.g. `#8B4E22`),
+`claims` (badges on the product page, separated by `|`, only claims your lab report supports).
 
 **Add a product:** add a row to `products.csv` with a new `id` (lowercase, dashes, no spaces) and create
 `public/products/images/<that-id>/` with its photos.
@@ -38,9 +40,9 @@ Cloudflare publishes the change automatically.
 ## Before going live
 
 1. In `public/assets/js/config.js`, fill in email, legal name, address, GSTIN and FSSAI number, and set `preview: false`.
-2. Replace the sample prices in `products.csv` and the placeholder photos.
+2. Replace the sample prices in `products.csv`.
 3. Have your CA review the pages in `public/policies/` and fill in the `[ ]` placeholders.
-4. Replace `public/assets/img/logo.svg` with the final logo.
+4. Replace `public/assets/img/logo.png` with the designer's original logo file (transparent PNG, same name).
 
 ## Hosting on Cloudflare Pages (one-time)
 
@@ -74,7 +76,7 @@ The checkout is ready for online payment, but the HDFC integration is not writte
 integration kit. When HDFC shares the API keys, test credentials and documentation:
 
 1. Fill in `functions/_lib/payment.js` (`createPaymentSession` and `verifyPayment`) following HDFC's document.
-2. Add `PAYMENT_PROVIDER` and `PAYMENT_API_KEY` (and any other keys HDFC gives) as Cloudflare secrets.
+2. Add `HDFC_MERCHANT_ID` and `HDFC_KEY` (and any other keys HDFC gives) as Cloudflare secrets.
 3. Set `onlinePayment: true` in `config.js`.
 
 HDFC will usually ask to see the live website with the policy pages before activating the gateway.

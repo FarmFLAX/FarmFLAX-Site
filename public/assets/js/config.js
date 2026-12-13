@@ -24,5 +24,5 @@ window.FF_CONFIG = {
   cod: false,
 
   // While true, a banner tells visitors that prices are samples.
-  preview: true
+  preview: false
 };

@@ -98,10 +98,12 @@
   // ---------- Header and footer ----------
   function header() {
     var r = FF.root;
+    // On the home page, jump within the page instead of reloading it.
+    var home = r === "" && /(^|\/)(index(\.html)?)?$/.test(location.pathname) ? "" : r + "index.html";
     return (C.preview ? '<div class="preview-bar">Preview site: prices are samples and orders are not live yet.</div>' : "") +
       '<header class="site-head"><div class="wrap head-row">' +
       '<a class="logo" href="' + r + 'index.html" aria-label="' + esc(C.brand) + ' home"><img src="' + r + 'assets/img/logo.png" alt="' + esc(C.brand) + ' · ' + esc(C.tagline) + '" width="140" height="97"></a>' +
-      '<nav class="nav" aria-label="Main"><a href="' + r + 'index.html#shop">Shop</a><a href="' + r + 'index.html#why">Why FarmFLAX</a><a href="' + r + 'policies/contact.html">Contact</a></nav>' +
+      '<nav class="nav" aria-label="Main"><a href="' + home + '#shop">Shop</a><a href="' + home + '#why">Why FarmFLAX</a><a href="' + r + 'policies/contact.html">Contact</a></nav>' +
       '<a class="cart-link" href="' + r + 'cart.html">Cart <span id="ff-cart-count" class="badge" hidden>0</span></a>' +
       "</div></header>";
   }

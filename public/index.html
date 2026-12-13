@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261213b">
-<script src="assets/js/config.js?v=20261213b"></script>
-<script src="assets/js/app.js?v=20261213b"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261214a">
+<script src="assets/js/config.js?v=20261214a"></script>
+<script src="assets/js/app.js?v=20261214a"></script>
 </head>
 <body>
 <div id="ff-header"></div>
@@ -93,7 +93,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var cats = ["All"].concat(all.map(function (p) { return p.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }));
     filters.innerHTML = cats.map(function (c) { return '<button class="chip" type="button" data-cat="' + FF.esc(c) + '" aria-pressed="' + (c === active) + '">' + FF.esc(c) + "</button>"; }).join("");
   }
-  FF.loadProducts().then(function (ps) { all = ps; renderFilters(); render(); })
+  FF.loadProducts().then(function (ps) {
+    all = ps; renderFilters(); render();
+    // Products load after the page opens, so scroll again to a #section asked for in the link.
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView();
+  })
     .catch(function () { grid.innerHTML = '<p class="err">Products could not be loaded. Please refresh the page.</p>'; });
 
   filters.addEventListener("click", function (e) {

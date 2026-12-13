@@ -31,6 +31,7 @@ a:hover { color: var(--green-dark); }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 .muted { color: var(--muted); }
+#shop, #why { scroll-margin-top: 84px; }
 .fine { font-size: 12.5px; padding-block: 16px; border-top: 1px solid var(--line); color: var(--muted); }
 .eyebrow { font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--olive); font-weight: 600; }
 

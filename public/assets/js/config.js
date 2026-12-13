@@ -10,8 +10,8 @@ window.FF_CONFIG = {
   email: "support@farmflax.com",      // orders, returns, help
   infoEmail: "info@farmflax.com",     // general, bulk and business enquiries
   phoneDisplay: "+91 88265 98018",
-  address: "[REGISTERED ADDRESS]",
-  legalName: "[COMPANY LEGAL NAME]",
+  address: "H No 29, Allipur, Mandola, Ghaziabad, Uttar Pradesh 201102",
+  legalName: "FarmFLAX Private Limited",
   gstin: "[GSTIN]",
   fssai: "[FSSAI NUMBER]",
 

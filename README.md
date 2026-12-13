@@ -1,5 +1,7 @@
 # FarmFLAX website
 
+> Full technical handover for developers: [docs/FarmFLAX-Website-Developer-Handover.pdf](docs/FarmFLAX-Website-Developer-Handover.pdf)
+
 A fast, low-cost online store. Static pages hosted free on Cloudflare Pages, with a small order service
 (Cloudflare Pages Functions) that checks prices, saves orders and alerts the team on WhatsApp.
 

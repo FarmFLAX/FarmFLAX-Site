@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261214e">
-<script src="assets/js/config.js?v=20261214e"></script>
-<script src="assets/js/app.js?v=20261214e"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261214f">
+<script src="assets/js/config.js?v=20261214f"></script>
+<script src="assets/js/app.js?v=20261214f"></script>
 </head>
 <body>
 <div id="ff-header"></div>
@@ -32,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }).join("") + "</div>" : "") + "</div>" +
       '<div><div class="cat"><a href="index.html#shop">Shop</a> · ' + FF.esc(p.category) + '</div>' +
       "<h1>" + FF.esc(p.name) + "</h1>" +
-      (p.hindi ? '<div class="hindi" lang="hi">' + FF.esc(p.hindi) + "</div>" : "") +
       '<div class="price-row" style="padding-top:0"><span class="price" style="font-size:28px">' + FF.money(p.price) + "</span>" +
       (off ? '<span class="mrp">MRP ' + FF.money(p.mrp) + '</span><span class="off">' + off + "% off</span>" : "") +
       '<span class="weight">· ' + p.weight + ' g · incl. of all taxes</span></div>' +

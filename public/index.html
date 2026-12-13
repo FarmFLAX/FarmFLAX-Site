@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261214e">
-<script src="assets/js/config.js?v=20261214e"></script>
-<script src="assets/js/app.js?v=20261214e"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261214f">
+<script src="assets/js/config.js?v=20261214f"></script>
+<script src="assets/js/app.js?v=20261214f"></script>
 </head>
 <body>
 <div id="ff-header"></div>
@@ -77,7 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<article class="card" style="--pc:' + p.color + '">' +
       '<a class="img" href="' + url + '"><img src="' + FF.esc(p.images[0]) + '" alt="FarmFLAX ' + FF.esc(p.name) + ' pouch" loading="lazy" width="450" height="562"></a>' +
       '<div class="body"><div class="pname"><a href="' + url + '">' + FF.esc(p.name) + '</a></div>' +
-      (p.hindi ? '<div class="hindi" lang="hi">' + FF.esc(p.hindi) + '</div>' : "") +
       '<div class="short">' + FF.esc(p.short) + '</div>' +
       '<div class="price-row"><span class="price">' + FF.money(p.price) + '</span>' +
       (off ? '<span class="mrp">' + FF.money(p.mrp) + '</span><span class="off">' + off + '% off</span>' : "") +

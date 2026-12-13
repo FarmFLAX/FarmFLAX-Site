@@ -1,7 +1,7 @@
 // FarmFLAX site settings. Edit these values, save, and push: the site updates on its own.
 window.FF_CONFIG = {
   brand: "FarmFLAX",
-  tagline: "Farm Living And eXcellence",
+  tagline: "Feel Life At eXcellence",
 
   // Customer-facing WhatsApp number (country code + number, no + or spaces).
   whatsapp: "918826598018",
